@@ -1,0 +1,31 @@
+'DEFINES-------------------------------------------------------------
+#define WLN_AVAILABLE 0
+#define SIGNAL_STRENGTH_INDICATION 1
+#define CELL__DEBUG_PRINT 1
+#define HTTP_DEBUG_PRINT 1
+#define DNS_DEBUG_PRINT 1
+#define SUPPORTS_GPRS 1
+		
+const MAX_NUM_INTERFACES=4
+const DEVICE_NET_IP = "192.168.1.97"
+const DEVICE_NET_MASK = "255.255.255.0"
+const DEVICE_NET_GATEWAY = "192.168.1.1"
+
+'SET DESIRED CELL-MODE-----------------------------------------------
+#define CELL__PPP_MODE_ISENABLED 1
+#define CELL__AT_USERMODE_ISENABLED 0
+#define CELL__GPS_MODE_ISENABLED 0
+#define CELL__PING_IP "8.8.8.8"
+#define CELL__BANDTYPE "1"
+
+'INCLUDES------------------------------------------------------------
+include "dns\trunk\dns.tbh"
+include "cell.tbh"
+include "sock\trunk\sock.tbh"
+include "http.tbh"
+
+
+'DECLARATIONS--------------------------------------------------------
+declare interface_ready(MAX_NUM_INTERFACES) as no_yes
+declare sub boot()
+declare DNS_socket as byte

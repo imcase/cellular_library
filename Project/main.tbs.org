@@ -1,0 +1,57 @@
+include "global.tbh"
+
+'sock 10: tibbit 18 
+'sock 9: tibbit 25 
+'sock 1: tibbit 47 
+
+
+'CONSTANTS--------------------------------------------
+'const CELL__AT_APN="iot.1nce.net"			'<----- CHANGE THIS AS NEEDED
+const CELL__AT_APN="onomondo"
+const CELL__MYUSERNAME="myusername@reala"	'<----- CHANGE THIS AS NEEDED
+const CELL__MYPASSWORD = ""					'<----- CHANGE THIS AS NEEDED
+const CELL__SIMCARD_PIN = CELL__QUESTMARK	'<----- CHANGE THIS AS NEEDED
+
+
+'DEFINES-------------------------------------------------------------
+dim interface_ready(MAX_NUM_INTERFACES) as no_yes
+
+'ON_SYS--------------------------------------------------------------
+sub on_sys_init()
+
+	boot()
+
+	cell__start(CELL__SIMCARD_PIN, CELL__AT_APN, CELL__MYUSERNAME, CELL__MYPASSWORD)
+	
+end sub
+
+sub on_sys_timer()
+	cell__proc_sys_timer()
+
+	dns_proc_timer()
+	
+end sub
+
+
+sub on_ser_data_arrival()
+	cell__proc_on_ser_data_arrival()
+	
+end sub
+
+sub on_sock_data_arrival()
+	dns_proc_data()
+    
+	http_proc_data()
+
+end sub
+
+
+sub on_sock_event(newstate as pl_sock_state,newstatesimple as pl_sock_state_simple)
+    http_sock_state_update(newstatesimple)
+
+end sub
+
+'EVENTS--------------------------------------------------------------
+sub on_button_pressed()
+'	http_request(HTTP_POST, "http://httpbin.org/post", PL_SOCK_INTERFACE_PPP,"data="+http_encode_url("sample 1"),"application/x-www-form-urlencoded")
+end sub

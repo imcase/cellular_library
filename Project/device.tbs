@@ -1,0 +1,456 @@
+include "global.tbh"
+
+'CALLBACK--------------------------------------------------------------
+sub cell__callback_modem_restart_failed()
+end sub
+
+sub cell__callback_modem_on()
+end sub
+
+sub cell__callback_modem_off()
+end sub
+
+sub cell__callback_insufficient_buffer_pages()
+end sub
+
+sub cell__callback_at_reply()
+end sub
+
+sub cell__callback_at_reply_contains_error()
+end sub
+
+#if CELL__PPP_MODE_ISENABLED
+	sub cell__callback_ppp_fcs_is_bad()
+	end sub
+
+	sub cell__callback_ppp_missing_address_field()
+	end sub
+
+	sub cell__callback_ppp_missing_control_field()
+	end sub
+
+	sub cell__callback_ppp_lcp_msg_length_not_matching()
+	end sub
+
+	sub cell__callback_ppp_lcp_successful()
+	end sub
+
+	sub cell__callback_ppp_lcp_disreq_from_peer()
+	end sub
+
+	sub cell__callback_ppp_lcp_disreq_from_sender()
+	end sub
+
+	sub cell__callback_ppp_retry_exceeded()
+	end sub
+
+	sub cell__callback_ppp_pap_successful()
+	end sub
+
+	sub cell__callback_ppp_pap_nego_failed()
+	end sub
+
+	sub cell__callback_ppp_ipcp_successful()
+	end sub
+
+	sub cell__callback_ppp_connection_to_server_successful()
+	end sub
+
+	sub cell__callback_ppp_connection_to_server_retry()
+	end sub
+
+	sub cell__callback_ppp_connection_to_server_failed()
+	end sub
+
+	sub cell__callback_ppp_ipcp_disreq_from_peer()
+	end sub
+
+	sub cell__callback_ppp_ipcp_disreq_from_sender()
+	end sub
+
+	sub cell__callback_ppp_ping_successful()
+	end sub
+	sub cell__callback_ppp_ping_failed()
+	end sub
+
+'---/ start TRIPLE-PLUS and ATO SAMPLES /----------------------------
+	sub cell__check_http_conn_periodically()
+	end sub
+	sub cell__example_initiate_cmds_togo_from_PPP_to_CMD()
+	end sub
+	
+	sub cell__example_run_at_cmds_after_switching_from_DATA_to_CMD()
+	end sub
+	
+	sub cell__example_run_ppp_cmds_after_switching_from_CMD_to_DATA()
+	end sub
+
+'---/ End of TRIPLE-PLUS and ATO SAMPLES /---------------------------
+
+	sub cell__callback_ppp_link_established()
+	end sub
+	
+	sub cell__callback_after_switching_from_DATA_to_CMD()
+	end sub
+
+	sub cell__callback_after_switching_from_CMD_to_DATA()
+	end sub
+#endif
+
+#if CELL__GPS_MODE_ISENABLED
+	sub cell__callback_gps_siv()
+	end sub
+
+	sub cell__callback_gps_position()
+	end sub
+#endif
+
+	
+#if CELL__AT_USERMODE_ISENABLED
+	sub cell__callback_at_notification()
+	end sub
+
+'---/ start of AT-USERMODE SAMPLES /---------------------------------
+	sub cell__example_at_commands()
+		'AT-commands
+		cell__at_usermode_cmd_input("AT")
+		cell__at_usermode_cmd_input("ATI")
+		cell__at_usermode_cmd_input("ATE1")
+		cell__at_usermode_cmd_input("AT+CFUN?")
+		cell__at_usermode_cmd_input("AT+CPIN?")
+		cell__at_usermode_cmd_input("AT+COPS?")
+		cell__at_usermode_cmd_input("AT+CSQ")
+		cell__at_usermode_cmd_input("AT+CGMM")
+		cell__at_usermode_cmd_input("AT+CGMI")
+		cell__at_usermode_cmd_input("AT+CGMR")
+		cell__at_usermode_cmd_input("AT")
+		
+	end sub
+	
+	sub cell__example_send_sms()
+		'Define constants
+		const PHONENUMBER = "+886939919942"
+		const SMS_MESSAGE_SHORT = "Your SMS-message which can NOT be more than 160 characters long."
+'		const SMS_MESSAGE_LONG = "This is a test SMS-message which is longer than 160 bytes, but less than 255 bytes. " +
+'							"The main idea is that this long SMS-message will be cut into 2 parts, and thus send as 2 SMS-messages. " +
+'							"Sincerely yours, Tibbo."
+							
+		const SMS_CSMP_FO = "17"	'First Octet set to `17=SMS-SUBMIT` 
+		const SMS_CSMP_VP = "167"	'Validy Period set to `167`, because FO=17
+		const SMS_CSMP_PID = "2"	'Protocol Identifier
+		const SMS_CSMP_DCS = "0"	'Data Coding Scheme
+		
+		'Execute subroutine for SENDING SMS-message
+		cell__at_usermode_sms_send(PHONENUMBER, SMS_MESSAGE_SHORT, SMS_CSMP_FO, SMS_CSMP_VP, SMS_CSMP_PID, SMS_CSMP_DCS)
+		
+	end sub
+	sub cell__example_receive_sms()
+		'Define constants
+		const CPMS_MEM1_STOR_TYPE = "SM"	'memory from which messages are read and deleted 
+		const CPMS_MEM2_STOR_TYPE = "SM"	'memory to which writing and sending operations are made
+		const CPMS_MEM3_STOR_TYPE = "SM"	'memory to which received SMS is preferred to be stored
+		const CNMI_MODE="2"					'Buffer unsolicited result codes in the TA when TA-TE link is reserved 
+											'(e.g. in on-line data mode) and flush them to the TE after reservation. 
+											'	Otherwise forward them directly to the TE.
+		const CNMI_MT="1"					'If SMS-DELIVER is stored into ME/TA, indication of the memory location
+											'is routed to the TE using unsolicited result code: +CMTI: <mem3>,<index>.
+					
+		'Execute subroutine for RECEIVING SMS-message
+		cell__at_usermode_sms_receive(CPMS_MEM1_STOR_TYPE, CPMS_MEM2_STOR_TYPE, CPMS_MEM3_STOR_TYPE, CNMI_MODE, CNMI_MT)	
+		
+	end sub
+	
+'---/ End of AT-USERMODE SAMPLES /-----------------------------------
+
+	sub cell__callback_at_usermode_cmd_input()
+'	'***Execute your commands here...
+'	'Use the provided example to have an idea how to input the AT-command properly.
+		'***EXAMPLE CODE with Choice Menu:
+		dim run_example_num as byte = 3
+
+		select case run_example_num
+			case 0:
+				'DO NOTHING
+			case 1:
+				cell__example_at_commands()
+			case 2:
+				cell__example_send_sms()
+			case 3:
+				cell__example_receive_sms()
+			case 4:
+				
+			case 5:
+				'ANY SUBROUTINE WHICH YOU WANT TO ADD TO THIS SELECTION MENU
+				
+			case else:
+			
+		end select
+	end sub
+	
+	sub cell__callback_at_usermode_sms_message_length_exceeded_error()	
+	end sub
+
+	sub cell__callback_at_usermode_sms_sent_notif()
+		'***EXAMPLE CODE:
+		'A SENT NOTIFICATION COULD LOOK LIKE THIS:	'+CGMS: 34'
+		
+		'Define constants
+		'REMARK: for your reference, use the following ASCII TABLE (http://www.asciitable.com/)
+		const COLON = chr(58)
+		const SPACE = chr(32)
+		const DOT = chr(46)
+		const NEWLINE = chr(10)
+		
+		const START_POS = 1
+		const OCCURRENCE_NUM = 1	'1st occurrence
+		
+		'Define variables
+		dim sms_message_send_notif as string	'255 chars long
+		dim sms_message_send_seqnum as string (16)	'16 chars long
+		dim colon_pos, space_pos, dot_pos, seqnum_pos, seqnum_len as byte
+
+		'Get positions
+		colon_pos = INSTR(START_POS, cell__reply, COLON, OCCURRENCE_NUM)
+		space_pos = INSTR(colon_pos, cell__reply, SPACE, OCCURRENCE_NUM)
+		dot_pos = INSTR(space_pos, cell__reply, DOT, OCCURRENCE_NUM)
+		seqnum_pos = space_pos + 1
+		seqnum_len = (dot_pos-1) - space_pos
+
+		'Get sequence-number of the SMS-message which was sent last
+		sms_message_send_seqnum = MID(cell__reply, seqnum_pos, seqnum_len)
+		
+		'PRINT
+		sys.debugprint(NEWLINE +"[SMS] SEND-NOTIF>" + cell__reply)
+		sys.debugprint(NEWLINE + "[SMS] SEND-SEQNUM>" + sms_message_send_seqnum + NEWLINE)
+		
+	end sub
+	
+	sub cell__callback_at_usermode_sms_rcv_notif()
+		'***EXAMPLE CODE:
+		'A RECEIVED NOTIFICATION COULD LOOK LIKE THIS:	'+CMTI:"SM",23'
+
+		'Define constants
+		'REMARK: for your reference, use the following ASCII TABLE (http://www.asciitable.com/)
+		const NEWLINE = chr(10)
+		const COMMA = chr(44)
+		const DOT = chr(46)
+		
+		const START_POS = 1
+		const OCCURRENCE_NUM = 1	'1st occurrence
+
+		const AT_CMGR = "AT+CMGR"
+
+		'Define variables
+		dim sms_message_rcv_notif as string
+		dim sms_message_rcv_seqnum as string (16)	'16 chars long
+		dim comma_pos as byte
+		dim dot_pos as byte
+		dim seqnum_pos, seqnum_len as byte
+		
+		'Define Macros
+		#define at_cmgr_cmd (AT_CMGR + "=" + sms_message_rcv_seqnum)
+
+'------>Get the Sequence-number of the last *RAW* SMS-message
+		'Get positions
+		comma_pos = INSTR(START_POS, cell__reply, COMMA, OCCURRENCE_NUM)
+		dot_pos = INSTR(comma_pos, cell__reply, DOT, OCCURRENCE_NUM)
+		seqnum_pos = comma_pos + 1
+		seqnum_len = (dot_pos-1) - comma_pos
+		
+		'Get sequence-number of the SMS-message which was sent last
+		sms_message_rcv_seqnum = MID(cell__reply, seqnum_pos, seqnum_len)
+
+		'PRINT
+		sys.debugprint(NEWLINE + "[SMS] RCV-NOTIF>" + cell__reply + NEWLINE)
+		sys.debugprint(NEWLINE + "[SMS] RCV-SEQNUM>" + sms_message_rcv_seqnum + NEWLINE)
+
+'------>Get the latest SMS-message
+		'PRINT
+		sys.debugprint(NEWLINE + "[SMS] RETRIEVING MESSAGE WITH SEQNUM [" + sms_message_rcv_seqnum + "]" + NEWLINE + NEWLINE)
+		
+		'Execute at-command
+		'***IMPORTANT TO KNOW***
+		'When sending the `AT+CMGR=sms_message_rcv_seqnum`:
+		'For the 1st TIME, it means read the JUST ARRIVED MESSAGE, status remains 'REC *UNREAD*'
+		'For the 2nd TIME, then it means change the message to 'REC *READ*'
+		'In other words, to change the status of the received SMS message from 'UNREAD' to 'READ'...
+		'...execute the following command TWICE!!!
+		cell__at_usermode_cmd_input(at_cmgr_cmd)	'1st time (status is 'UNREAD')
+		'cell__at_usermode_cmd_input(at_cmgr_cmd)	'2nd time (if want to change status from 'UNREAD' to 'READ'
+		
+	end sub
+
+	sub cell__callback_at_usermode_sms_auto_reply()
+		'***EXAMPLE CODE:
+		'RECEIVED SMS-MESSSAGE COULD LOOK LIKE THIS:	
+		'+CMGR: "REC UNREAD","+886123456789","","20/11/16,13:44:01+32"..received sms-message....OK'
+
+		'Define constants
+		'REMARK: for your reference, use the following ASCII TABLE (http://www.asciitable.com/)
+		const NEWLINE = chr(10)
+		const QUOT = chr(34)
+		const COMMA = chr(44)
+		const DOT = chr(46)
+		
+		const START_POS = 1
+		const OCCURRENCE_NUM = 1	'1st occurrence
+
+		'Define variables
+		dim sms_sender_phonenumber as string (16)	'16 chars long
+		dim sms_message_rcv_raw as string	'255 chars long
+		dim sms_message_rcv_only as string	'255 chars long
+		dim sms_message_rcv_filtered as string	'255 chars long
+		dim comma_pos as byte
+		dim quot_pos1, quot_pos2 as byte
+		dim dot_pos2, dot_pos3 as byte
+		dim seqnum_pos, seqnum_len as byte
+		dim phonenumber_pos, phonenumber_len as byte
+		dim sms_pos, sms_len as byte
+		
+		'Get and show the RAW SMS-message
+		sms_message_rcv_raw = cell__reply
+
+
+'------->Get and Show Sender's Phone-number and SMS-message only
+		'Starting from position=1, searching for 1st occurrence of comma
+		comma_pos = INSTR(START_POS, sms_message_rcv_raw, COMMA, OCCURRENCE_NUM)
+		'Starting from first comma occurrence, searching for 1st occurrence of quot
+		quot_pos1 = INSTR(comma_pos, sms_message_rcv_raw, QUOT, OCCURRENCE_NUM)
+		'Starting from first comma occurrence, searching for 2nd occurrence of quot
+		quot_pos2 = INSTR(comma_pos, sms_message_rcv_raw, QUOT, OCCURRENCE_NUM+1)
+		
+		'Get phone-number position
+		phonenumber_pos = quot_pos1 + 1
+		'Get phone-number length
+		phonenumber_len = quot_pos2 - phonenumber_pos
+		'Get phone-number
+		sms_sender_phonenumber = MID(sms_message_rcv_raw, phonenumber_pos, phonenumber_len)
+		
+
+		'Get the Sender's message
+		'Starting from position=1, searching for 2nd occurrence of dot
+		dot_pos2 = INSTR(START_POS, sms_message_rcv_raw, DOT, OCCURRENCE_NUM+1)
+		'Starting from position=1, searching for 3rd occurrence of dot
+		dot_pos3 = INSTR(START_POS, sms_message_rcv_raw, DOT, OCCURRENCE_NUM+2)
+	
+		'Get SMS-pos
+		sms_pos = dot_pos2 + 1
+		'Get SMS-length
+		sms_len = dot_pos3 - sms_pos
+		'Get SMS-message only
+		sms_message_rcv_only = MID(sms_message_rcv_raw, sms_pos, sms_len)
+		
+		
+		'Combine phone-number and message
+		sms_message_rcv_filtered = "(" + sms_sender_phonenumber + ")" + ">" + sms_message_rcv_only
+		
+		'PRINT
+		sys.debugprint(NEWLINE + "[SMS] RCV-MSG-*FILTERED*>" + sms_message_rcv_filtered + NEWLINE)
+
+
+'------->Send Auto-reply
+		'PRINT
+		sys.debugprint(NEWLINE + "[SMS] SEND AUTO-REPLY" + NEWLINE + NEWLINE)
+		
+		
+		'Auto-reply to Sender (Confirmation)
+		const SMS_CSMP_FO = "17"	'First Octet set to `17=SMS-SUBMIT` 
+		const SMS_CSMP_VP = "167"	'Validy Period set to `167`, because FO=17
+		const SMS_CSMP_PID = "2"	'Protocol Identifier
+		const SMS_CSMP_DCS = "0"	'Data Coding Scheme
+		
+		'Define variables
+		dim sms_message_autoreply as string = "(Auto-reply) received from: " + QUOT + sms_message_rcv_filtered + QUOT
+		
+		'Execute subroutine for SENDING SMS-message
+		cell__at_usermode_sms_send(sms_sender_phonenumber, sms_message_autoreply, SMS_CSMP_FO, SMS_CSMP_VP, SMS_CSMP_PID, SMS_CSMP_DCS)
+	end sub
+	
+	sub cell__callback_at_usermode_sms_storage_full_notif()
+		'***EXAMPLE CODE:
+		'METHOD 1: Delete a specified SMS-message (e.g. remove SMS-message with index=1: AT+CMGD=1)
+'		cell__at_usermode_cmd_input("AT+CMGD" + "=" + "1")
+		
+		
+		'METHOD 2: Delete SMS-messages based on your requirement
+		'1 – Delete all read messages from preferred message storage, leaving unread messages and
+		'		stored mobile originated messages (whether sent or not) untouched.
+		'2 – Delete all read messages from preferred message storage and sent mobile originated
+		'		messages, leaving unread messages and unsent mobile originated messages untouched.
+		'3 – Delete all read messages from preferred message storage, sent and unsent mobile
+		'		originated messages leaving unread messages untouched.
+		'4 – Delete all messages from preferred message storage including unread messages
+		
+		
+		'Define constants
+		const NEWLINE = chr(10)
+		const SMS_DELETE_ALL_OPTION = "1"	'Delete option 1 (METHOD 2)
+		
+		const AT_CMGD = "AT+CMGD"
+		
+		'Define variables
+		#define AT_CMGD_CMD (AT_CMGD + "=" + "," + SMS_DELETE_ALL_OPTION)
+		
+		
+		'PRINT
+		sys.debugprint(NEWLINE + NEWLINE + "[SMS] NOTIF> DELETING MESSAGES..." + NEWLINE + NEWLINE)
+
+
+		'Execute at-command
+		cell__at_usermode_cmd_input(AT_CMGD_CMD)	
+	end sub
+#endif
+
+sub cell__callback_at_storage_full()
+end sub
+
+
+'sub callback_dns_failure(status as en_dns_status_codes)
+'end sub
+        
+
+'sub callback_dns_answer_acquired(return_type as en_dns_return_type, byref return_string as string)
+'end sub
+        
+
+sub callback_dns_ok()
+end sub
+        
+
+sub callback_dns_pre_buffrq(num_of_pages_required as byte)
+end sub
+        
+
+sub callback_dns_buff_released()
+end sub
+        
+
+sub callback_http_reponse_code_arrival(http_response as string)
+end sub
+
+sub callback_http_header_arrival(header_type as string, header_value as string)
+end sub
+
+sub callback_http_headers_complete()
+end sub
+
+sub callback_http_content_arrival(data as string)
+end sub
+
+sub callback_http_post_data_sent_ok()
+end sub
+
+sub callback_http_send_post_data(remaining_content_length as dword)
+end sub
+
+sub callback_http_request_complete()
+end sub
+
+sub callback_http_response_code_arrival(http_response as string)
+end sub
+
+sub callback_dns_failure(status as en_dns_status_codes)
+end sub
+
+sub callback_dns_answer_acquired(return_type as en_dns_return_type, byref return_string as string)
+end sub

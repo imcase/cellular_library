@@ -1,0 +1,24 @@
+include "global.tbh"
+
+dim DNS_socket as byte 
+sub boot()
+    
+    dim f as byte
+    for f=0 to MAX_NUM_INTERFACES-1
+		interface_ready(f)=NO
+	next f
+	
+	DNS_socket=sock_get("DNS")
+    dns_start(DNS_socket)
+
+    'Ethernet setup
+    '================================================================
+    net.ip=DEVICE_NET_IP
+    net.netmask=DEVICE_NET_MASK
+    net.gatewayip=DEVICE_NET_GATEWAY
+    '-----------------------------------------------------------------
+	
+    http_start()
+	
+	pat.play("B-B-B-",PL_PAT_CANINT)
+end sub

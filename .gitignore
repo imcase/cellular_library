@@ -1,0 +1,6 @@
+tmp/
+Platforms/
+tide
+*.tprusr
+*.tpc
+*.bak
