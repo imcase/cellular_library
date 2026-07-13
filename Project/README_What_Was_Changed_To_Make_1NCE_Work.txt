@@ -7,8 +7,8 @@ line 314: const CELL__CGREG_COLON = "CGREG:"
 line 315: const CELL__CGREG_COMMA_1 = ",1"
 line 316: const CELL__CGREG_COMMA_5 = ",5"
 line 424: #define CELL__AT_CARRIER_INPUT ( CELL__AT_PLUS + "COPS" + "=" + "1,2," + CELL__QUOTMARK + cell__carrierid + CELL__QUOTMARK )
-line 802: PHASE_AT_CARRIER,
-line 1314: declare function cell__start(byref pin as string(CELL__16b_LEN), byref apn as string, byref carrierid as string,
+line 803: PHASE_AT_CARRIER,
+line 1315: declare function cell__start(byref pin as string(CELL__16b_LEN), byref apn as string, byref carrierid as string,
 
 ## cell.tbs:
 line 94: dim cell__carrierid as string(CELL__16b_LEN)
@@ -24,10 +24,15 @@ line 202 to 210:
     #define CELL__AT_REPLIED_WITH_CGREG_COMMA_5 ( INSTR(7, cell__reply, CELL__CGREG_COMMA_5, 1) <> 0 )
 #endif
 
-line 313: function cell__start(byref pin as string(CELL__16b_LEN), byref apn as string, byref carrierid as string,
-line 393: cell__carrierid = CELL__EMPTYSTRING
+line 316 to 317: 
+function cell__start(byref pin as string(CELL__16b_LEN), byref apn as string, byref carrierid as string,
+						byref username as string, byref password as string) as en_cell__status_phases
 
-line 2106 to 2177:
+line 320: cell__carrierid = carrierid
+
+line 396: cell__carrierid = CELL__EMPTYSTRING
+
+line 2100 to 2111:
 			if CELL__AT_REPLIED_WITH_CGREG_COLON and NOT (CELL__AT_REPLIED_WITH_CGREG_COMMA_1 or 
 					CELL__AT_REPLIED_WITH_CGREG_COMMA_5) then	'match was NOT found
 
@@ -41,10 +46,20 @@ line 2106 to 2177:
 				end if
 			end if
 					
-line 4691: cell__start(cell__pin, cell__apn, cell__carrierid, cell__username, cell__password)	'restart and initialize modem
-line 4873: PHASE_PWR_DONOT_CHANGE, PHASE_AT_CARRIER,
-line 4879: PHASE_PWR_DONOT_CHANGE, PHASE_AT_CARRIER,
-line 4889 to 4897:
+line 4694: cell__start(cell__pin, cell__apn, cell__carrierid, cell__username, cell__password)	'restart and initialize modem
+line 4874 to 4884:
+		case PHASE_AT_CPIN_CHECK:
+			cell__at_cmd_exec(CELL__AT_CPIN_Q,
+								PHASE_PWR_DONOT_CHANGE, PHASE_AT_CARRIER,
+									PHASE_PPP_DONOT_CHANGE, PHASE_GPS_DONOT_CHANGE,
+										PHASE_PARSE_AT_MESSAGE)
+
+		case PHASE_AT_CPIN:
+			cell__at_cmd_exec(CELL__AT_CPIN,
+								PHASE_PWR_DONOT_CHANGE, PHASE_AT_CARRIER,
+									PHASE_PPP_DONOT_CHANGE, PHASE_GPS_DONOT_CHANGE,
+										PHASE_PARSE_AT_MESSAGE)
+line 4892 to 4900:
 		case PHASE_AT_CARRIER:
 			if NOT (cell__carrierid = CELL__EMPTYSTRING) then
 				cell__at_cmd_exec(CELL__AT_CARRIER_INPUT,
