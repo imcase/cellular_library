@@ -8,8 +8,8 @@ include "global.tbh"
 'CONSTANTS--------------------------------------------
 const CELL__AT_APN="iot.1nce.net"			'<----- CHANGE THIS AS NEEDED
 'const CELL__AT_APN="onomondo"				'<----- CHANGE THIS AS NEEDED
-'const CELL__CARRIER_ID="46692"				'<----- CHANGE THIS AS NEEDED
-const CELL__CARRIER_ID=""					'<----- CHANGE THIS AS NEEDED
+const CELL__CARRIER_ID="46601"				'<----- CHANGE THIS AS NEEDED
+'const CELL__CARRIER_ID=""					'<----- CHANGE THIS AS NEEDED
 const CELL__MYUSERNAME="myusername@reala"	'<----- CHANGE THIS AS NEEDED
 const CELL__MYPASSWORD = ""					'<----- CHANGE THIS AS NEEDED
 const CELL__SIMCARD_PIN = CELL__QUESTMARK	'<----- CHANGE THIS AS NEEDED
